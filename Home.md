@@ -19,8 +19,8 @@ namespace test {
 class A
 {
     // This macro declares and defines one virtual method named classInfo.
-    // It's needed only if A has derived classes and you need to meta_cast 
-    // between them or polymorphic variant behaviour for this class hierarchy. 
+    // It's needed only if A has derived classes and you need to meta_cast
+    // between them or polymorphic variant behaviour for this class hierarchy.
     DECLARE_CLASSINFO
 public:
     A() {}
@@ -28,11 +28,11 @@ public:
         : a(value)
     {}
     A(const A &other)
-        : a(other.a), b(other.b), c(other.c)
+        : c(other.c), a(other.a), b(other.b)
     {}
     A(A &&other) noexcept
     {
-        std::swap(a, other.a);
+        swap(other);
     }
     A& operator=(const A &other)
     {
