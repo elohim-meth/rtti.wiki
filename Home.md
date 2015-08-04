@@ -19,8 +19,8 @@ namespace test {
 class A
 {
     // This macro declares and defines one virtual method named classInfo.
-    // It's needed only if A has derived classes and you need to meta_cast between 
-    // them or polymorphic variant behavior for this class hierarchy. 
+    // It's needed only if A has derived classes and you need to meta_cast 
+    // between them or polymorphic variant behavior for this class hierarchy. 
     DECLARE_CLASSINFO
 public:
     A() {}
@@ -69,8 +69,20 @@ public:
         a = value;
     }
 
+    int& bValue()
+    {
+        return b;
+    }
+
+    const int& bValue() const
+    {
+        return b;
+    }
+
+    int c = -1;
 private:
     int a = -1;
+    int b = -1;
 };
 } // namespace test
 ``` 
@@ -86,6 +98,9 @@ void register_A()
                 ._constructor<int>() 
                 ._method("print", &A::print)
                 ._property("a", &A::getA, &A::setA)
+                ._method<int& (A::*)()>("bValue", &A::bValue)
+                ._method<const int& (A::*)() const>("bValue", &A::bValue)
+                ._property("c", &A::c)
             ._end()
         ._end()
     ;
