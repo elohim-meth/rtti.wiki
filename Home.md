@@ -99,3 +99,7 @@ Meta-namespaces are general purpose meta-container to avoid name pollution, like
 * `_constructor<int>("name")` registers constructor with one parameter of type int.  
 You can specify custom name to identify this constructor or will have to use its parameter types for this purpose.  
 Default, copy, and move constructors are registered automatically, if they are available, with names "default constructor", "copy constructor" and "move constructor" respectively.
+* `_method("print", &A::print)` registers method A::print with name "print".  
+Since it's not overloaded, there is no need to specify signature.
+* `_property("a", &A::getA, &A::setA)` register property with name "a".  
+Second and third parameters are getter and setter methods for this property.
