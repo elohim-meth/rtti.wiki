@@ -95,7 +95,7 @@ Here:
 * `global_define()` function returns definition object for global namespace.  
 * `_namespace("test")` registers new meta-namespace with name "test".  
 Meta-namespaces are general purpose meta-container to avoid name pollution, like ordinary C++ namespaces. 
-* `_class<A>("A")` registers meta-class for class A with name "A"
-* `_constructor<int>("name")` registers constructor with one parameter of type int 
+* `_class<A>("A")` registers meta-class for class A with name "A".
+* `_constructor<int>("name")` registers constructor with one parameter of type int.  
 You can specify custom name to identify this constructor or will have to use its parameter types for this purpose.  
 Default, copy, and move constructors are registered automatically, if they are available, with names "default constructor", "copy constructor" and "move constructor" respectively.
