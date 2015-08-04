@@ -4,12 +4,98 @@ The purpose of this library is to add simple to use run-time reflection to C++ l
 # Target compilers and OS
 For now only GCC version >= 4.9.2 is supported.  
 Library is tested on Linux x64 and Windows 8.  
-No preprocessor is used, so it is required to manually register the classes with its properties and methods. 
-There is no need to derive from some super base class.  
 
 Rtti lib can be compiled as static or shared.  
 Shared is preferred way to have all type information in one place.
 
 # Usage
-Library tries to follow natural language structure.
-Meta objects organized in tree hierarchy, where root is global meta-namespace.
+No preprocessor is used, so it is required to manually register the classes with its properties and methods.  
+Suppose we have such class:
+```C++
+// This header contains everything
+#include <rtti/rtti.h>
+
+namespace test {
+class A
+{
+    // This macro declares and defines one virtual method named classInfo.
+    // It's needed only if A has derived classes and you need to meta_cast between 
+    // them or polymorphic variant behavior for this class hierarchy. 
+    DECLARE_CLASSINFO
+public:
+    A() {}
+    explicit A(int value)
+        : a(value)
+    {}
+    A(const A &other)
+        : a(other.a)
+    {}
+    A(A &&other) noexcept
+    {
+        std::swap(a, other.a);
+    }
+    A& operator=(const A &other)
+    {
+        if (this != &other)
+            A{other}.swap(*this);
+        return *this;
+    }
+    A& operator=(A &&other) noexcept
+    {
+        if (this != &other)
+            A{std::move(other)}.swap(*this);
+        return *this;
+    }
+    void swap(A &other) noexcept
+    {
+        std::swap(a, other.a);
+    }
+    virtual ~A() noexcept
+    {
+        a = -1;
+    }
+    virtual void print() const noexcept
+    {
+        std::printf("a = %d\n", a);
+    }
+
+    int getA() const
+    {
+        return a;
+    }
+
+    void setA(int value)
+    {
+        a = value;
+    }
+
+private:
+    int a = -1;
+};
+} // namespace test
+``` 
+**Now we need to reflect this class.**
+
+```C++
+void register_A()
+{
+    using namespace rtti;
+    global_define()
+        ._namespace("test")
+            ._class<A>("A")
+                ._constructor<int>() 
+                ._method("print", &A::print)
+                ._property("a", &A::getA, &A::setA)
+            ._end()
+        ._end()
+    ;
+}
+```
+Here:  
+* `global_define()` function returns definition object for global namespace.  
+* `_namespace("test")` registers new meta-namespace with name "test".  
+Meta-namespaces are general purpose meta-container to avoid name pollution, like ordinary C++ namespaces. 
+* `_class<A>("A")` registers meta-class for class A with name "A"
+* `_constructor<int>("name")` registers constructor with one parameter of type int 
+You can specify custom name to identify this constructor or will have to use its parameter types for this purpose.  
+Default, copy, and move constructors are registered automatically, if they are available, with names "default constructor", "copy constructor" and "move constructor" respectively.
