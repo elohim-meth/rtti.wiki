@@ -116,4 +116,4 @@ When constructor has only one parameter, it is registered as converting construc
 * `_method("print", &A::print)` registers method A::print with name "print".  
 Since it's not overloaded, there is no need to specify signature.
 * `_property("a", &A::getA, &A::setA)` register property with name "a".  
-Second and third parameters are getter and setter methods for this property.
+Second and third parameters are getter and setter methods for this property.  
