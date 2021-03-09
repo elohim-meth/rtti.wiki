@@ -2,7 +2,7 @@
 The purpose of this library is to add simple to use run-time reflection to C++ language.
 
 # Target compilers and OS
-For now only GCC version >= 4.9.2 and Clang version >= 3.5.0 is supported.  
+For now only GCC and Clang are supported. C++17 standard required!
 Library is tested on Linux x64 (GCC and Clang) and Windows 8 (MinGW).  
 
 Rtti lib can be compiled as static or shared.  
